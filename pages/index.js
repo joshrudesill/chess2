@@ -181,8 +181,9 @@ export default function Home() {
                 <Image
                   src={logo}
                   alt='chess2logo'
-                  layout='fill'
-                  objectFit='contain'
+                  fill
+                  sizes='(min-width: 768px) 20rem, 14rem'
+                  style={{ objectFit: "contain" }}
                   loading='lazy'
                 ></Image>
               </div>

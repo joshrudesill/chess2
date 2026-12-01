@@ -999,7 +999,7 @@ export const boardSlice = createSlice({
     },
     resetAll: (state) => initialState,
     recheckLegalMoves: (state) => {
-      const foundOneLegalMove = false;
+      let foundOneLegalMove = false;
       //add checkmate logic here
       const white = state.kingData.white;
       console.log(

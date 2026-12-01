@@ -6,31 +6,32 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "eslint pages components"
   },
   "dependencies": {
     "@heroicons/react": "^2.0.13",
-    "@primer/octicons-react": "^17.11.1",
-    "@reduxjs/toolkit": "^1.8.6",
+    "@primer/octicons-react": "^19.43.0",
+    "@reduxjs/toolkit": "^2.16.0",
     "dayjs": "^1.11.6",
-    "flowbite": "^1.5.4",
-    "flowbite-react": "^0.3.5",
-    "next": "12.3.1",
-    "react": "18.2.0",
-    "react-dom": "18.2.0",
-    "react-redux": "^8.0.4",
-    "reselect": "^4.1.7",
+    "flowbite": "^4.0.2",
+    "flowbite-react": "^0.12.17",
+    "next": "^16.4.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-redux": "^9.3.1",
+    "reselect": "^5.3.0",
     "sass": "^1.55.0",
     "socket.io-client": "^4.5.3",
-    "use-sound": "^4.0.1"
+    "use-sound": "^5.0.0"
   },
   "devDependencies": {
-    "autoprefixer": "^10.4.13",
+    "@tailwindcss/postcss": "^4.3.5",
     "css": "^3.0.0",
-    "eslint": "8.26.0",
-    "eslint-config-next": "12.3.1",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.4.6",
     "post": "0.0.1",
-    "prettier": "2.7.1",
-    "tailwindcss": "^3.2.4"
+    "postcss": "^8.5.34",
+    "prettier": "^3.10.1",
+    "tailwindcss": "^4.3.5"
   }
 }

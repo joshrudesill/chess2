@@ -80,9 +80,30 @@ to use a different backend and restart Next.js. The backend reads `MONGODB_URI`
 and `REDIS_URL`, defaulting to localhost when not set.
 
 This is a local-only, unauthenticated setup, not a production deployment.
-It intentionally retains the existing application libraries and uses Node 18
-for compatibility with this older project; upgrading dependencies and runtimes
-is a separate task. Do not expose these services to the internet.
+The frontend uses Node 26 LTS, Next.js 16 (Pages Router), React 19, Tailwind CSS 4,
+and Flowbite React 0.12. The backend still uses Node 18 and has not been upgraded.
+Do not expose these services to the internet.
+
+### Frontend checks and styling
+
+Run lint and the production build in an isolated container without interrupting
+the development server:
+
+```sh
+docker compose -f chess2server/docker-compose.yml run --rm --no-deps \
+  -e NODE_ENV=production frontend sh -c 'npm run lint && npm run build'
+```
+
+Lint uses ESLint 9 because the current Next.js lint plugins do not support
+ESLint 10. It retains the previous pages/components scope and exhaustive-deps
+setting. The new React Compiler ref-access and state-in-effect rules are disabled
+in [eslint.config.mjs](./eslint.config.mjs); enabling them would require a separate
+refactor of the existing rendering and effects. React Compiler is not enabled.
+
+Tailwind 4 configuration and Flowbite integration live in
+[styles/globals.css](./styles/globals.css), using `@tailwindcss/postcss`.
+Flowbite React's packaged theme files are scanned directly for utility classes,
+so no generated Flowbite class-list files or extra build watcher are required.
 
 ## Notes
 This project was built to serve as a portfolio project showing off my fullstack capabilities. I am currently looking for a job in web development so I wanted this project to be as close as I can get to a real production level application. As of writing this, I am still finishing up development of this project.

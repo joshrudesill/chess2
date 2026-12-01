@@ -57,7 +57,7 @@ const Chat = ({ chat }) => {
       </div>
       <div className='flex flex-row gap-1'>
         <input
-          className='bg-neutral-600 p-1 rounded-tr-md flex-grow focus:outline-none '
+          className='bg-neutral-600 p-1 rounded-tr-md grow focus:outline-hidden '
           onChange={(e) => setMessage(e.target.value)}
           value={message}
           disabled={!gameStarted}

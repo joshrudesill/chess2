@@ -7,7 +7,6 @@ import {
   InformationCircleIcon,
 } from "@heroicons/react/20/solid";
 import { Tooltip } from "flowbite-react";
-/* eslint-disable react/jsx-key */
 const Design = () => {
   const a = Array.from(Array(8).keys());
   const [boardSize, setBoardSize] = useState("");

@@ -1,6 +1,6 @@
 import { configureStore } from "@reduxjs/toolkit";
-import boardReducer from "/features/board/boardSlice";
-import appReducer from "/features/app/appSlice";
+import boardReducer from "./features/board/boardSlice";
+import appReducer from "./features/app/appSlice";
 
 export const store = configureStore({
   reducer: {
