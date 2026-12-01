@@ -30,6 +30,60 @@ A portfolio project built for playing chess online vs anyone in the world, or fo
 - [Redis](https://redis.com/) is used as an adapter for the websocket connections.
 - [Mongoose](https://mongoosejs.com/) used as an ORM
 
+## Local development with Docker
+
+Install and start Docker Desktop (including Docker Compose). Keep the two
+repositories next to each other:
+
+```text
+chess2/
+  chess2/          # this frontend repository
+  chess2server/    # backend repository and docker-compose.yml
+```
+
+From the parent directory containing both repositories:
+
+```sh
+docker compose -f chess2server/docker-compose.yml up --build --wait --wait-timeout 300
+```
+
+Open http://localhost:3000. The backend is available at http://localhost:8080
+(its `/` route returns `Hello`). No hosted services, credentials, or host Node.js
+installation are needed. For a human match, use two separate browser profiles
+or a normal window and an incognito window so each player has a separate session.
+
+The Compose file starts Next.js in development mode, the Express/Socket.IO
+server, MongoDB, and Redis. Source files are bind-mounted: Next.js hot reloads,
+and Node's watch mode restarts the backend after changes. Dependencies and Next.js
+build output stay in container-only volumes. MongoDB and Redis use persistent
+named volumes. Only the two application ports are published, bound to localhost;
+the databases are reachable only inside the Compose network.
+
+```sh
+# Follow logs
+docker compose -f chess2server/docker-compose.yml logs -f
+
+# Stop containers without removing saved data
+docker compose -f chess2server/docker-compose.yml down
+
+# After changing package.json/package-lock.json, rebuild and refresh dependency volumes
+docker compose -f chess2server/docker-compose.yml up --build --renew-anon-volumes -d
+
+# Delete ALL local database data as well as container-only dependency/build volumes
+docker compose -f chess2server/docker-compose.yml down --volumes
+```
+
+The browser uses `NEXT_PUBLIC_SERVER_URL=http://localhost:8080`; do not replace
+this with the Docker service name, which the browser cannot resolve. Outside
+Compose the existing hosted frontend default is unchanged; set this variable
+to use a different backend and restart Next.js. The backend reads `MONGODB_URI`
+and `REDIS_URL`, defaulting to localhost when not set.
+
+This is a local-only, unauthenticated setup, not a production deployment.
+It intentionally retains the existing application libraries and uses Node 18
+for compatibility with this older project; upgrading dependencies and runtimes
+is a separate task. Do not expose these services to the internet.
+
 ## Notes
 This project was built to serve as a portfolio project showing off my fullstack capabilities. I am currently looking for a job in web development so I wanted this project to be as close as I can get to a real production level application. As of writing this, I am still finishing up development of this project.
 ### For any inquiries please email **joshrudesill@gmail.com**
