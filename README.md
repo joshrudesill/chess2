@@ -91,6 +91,35 @@ uses RESP2 to retain the previous Socket.IO adapter protocol behavior.
 
 ### Frontend checks and styling
 
+Run the chess tests with `npm test` from this directory. The suite currently
+includes failing tests for existing chess bugs.
+
+The incremental chess-logic extraction starts in
+[`features/chess/position.js`](./features/chess/position.js). It uses the
+existing 8x8 `[row][column]` position representation; server-created squares
+also have an `an` algebraic name. A square is `{ id, x, y, piece, an? }`:
+`x` is the row (0 is rank 8), `y` is the column (0 is file a), and `piece`
+is null or an object containing `type`, `x`, `y`, `white`, `id`, `hasMoved`,
+`captured`, `legalMoves`, `legalMovesUpdated`, `pinned` and `pinDirection`.
+Piece types are 0 king, 1 pawn, 2 rook, 3 bishop, 4 knight, 5 queen and 6
+pending promotion. Moves in `legalMoves` are `{ x, y }` coordinates.
+
+The position alone is not the full game state. The board slice separately
+stores `whiteKingCanCastle` and `blackKingCanCastle` arrays (long, short),
+`enPassant`, `kingLocations`, `kingData`, `lastMove` and promotion state.
+`white` and `myTurn` represent the local player's perspective, rather than a
+standalone side-to-move field. These existing fields and the server's position
+format remain unchanged in this first step.
+
+The current module API is `createEmptyPosition()`, which creates the same
+empty placeholder board as before, and `resetPieceCalculations(position)`,
+which mutates the existing calculation flags. This mutating helper is a
+transitional API for the existing reducers, not the eventual pure rules API.
+Later steps can add `getLegalMoves(game, square)`, `applyMove(game, move)` and
+`getGameStatus(game)` after a complete game-state representation is introduced.
+Those functions do not exist yet; move generation and application remain in
+the components and board slice.
+
 Run lint and the production build in an isolated container without interrupting
 the development server:
 

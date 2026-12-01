@@ -1,5 +1,6 @@
 import { createSlice } from "@reduxjs/toolkit";
 import socket from "../../socket";
+import { createEmptyPosition, resetPieceCalculations } from "../chess/position";
 const dayjs = require("dayjs");
 var utc = require("dayjs/plugin/utc");
 dayjs.extend(utc);
@@ -90,17 +91,8 @@ is[3][3].piece = pieces[2];
 is[3][4].piece = pieces[3];
 is[4][4].piece = pieces[4];
 */
-var is = [];
-for (let i = 0; i < 8; i++) {
-  var ta = [];
-  for (let j = 0; j < 8; j++) {
-    const ota = { id: i + j, x: i, y: j, piece: null };
-    ta.push(ota);
-  }
-  is.push(ta);
-}
 const initialState = {
-  position: is,
+  position: createEmptyPosition(),
   activePiece: null,
   whiteKingCalculated: false,
   blackKingCalculated: false,
@@ -324,15 +316,7 @@ export const boardSlice = createSlice({
 
       state.whiteKingCalculated = false;
       state.blackKingCalculated = false;
-      state.position.forEach((r) => {
-        r.forEach((s) => {
-          if (s.piece !== null) {
-            s.piece.legalMovesUpdated = false;
-            s.piece.pinned = false;
-            s.piece.pinDirection = null;
-          }
-        });
-      });
+      resetPieceCalculations(state.position);
     },
     pushMoveTime: (state, action) => {
       state.moveTimes.push(action.payload);
@@ -774,15 +758,7 @@ export const boardSlice = createSlice({
       state.blackKingCalculated = false;
       state.whiteKingCanCastle = [true, true];
       state.blackKingCanCastle = [true, true];
-      state.position.forEach((r) => {
-        r.forEach((s) => {
-          if (s.piece !== null) {
-            s.piece.legalMovesUpdated = false;
-            s.piece.pinned = false;
-            s.piece.pinDirection = null;
-          }
-        });
-      });
+      resetPieceCalculations(state.position);
     },
     setLegalMoves: (state, action) => {
       const { piece, moves } = action.payload;
