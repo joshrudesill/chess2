@@ -81,8 +81,13 @@ and `REDIS_URL`, defaulting to localhost when not set.
 
 This is a local-only, unauthenticated setup, not a production deployment.
 The frontend uses Node 26 LTS, Next.js 16 (Pages Router), React 19, Tailwind CSS 4,
-and Flowbite React 0.12. The backend still uses Node 18 and has not been upgraded.
+and Flowbite React 0.12. The backend also uses Node 26 LTS, with Express 5,
+Mongoose 9, the MongoDB 7 driver, Redis 6 client, and Socket.IO 4.
 Do not expose these services to the internet.
+
+The MongoDB 6.0 and Redis 7.2 server images and existing data volumes are unchanged;
+upgrading the database servers is a separate migration. The Redis client explicitly
+uses RESP2 to retain the previous Socket.IO adapter protocol behavior.
 
 ### Frontend checks and styling
 
